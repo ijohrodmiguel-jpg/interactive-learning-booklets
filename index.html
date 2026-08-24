@@ -7,7 +7,6 @@
 <title>Interactive Learning Booklets</title>
 
 <style>
-
 * {
     box-sizing: border-box;
 }
@@ -23,7 +22,7 @@ header {
     background: #8b5700;
     color: white;
     text-align: center;
-    padding: 28px 15px;
+    padding: 30px 15px;
 }
 
 header h1 {
@@ -38,13 +37,13 @@ header p {
 
 .container {
     width: 92%;
-    max-width: 900px;
+    max-width: 950px;
     margin: 25px auto;
 }
 
 .card {
     background: white;
-    border-radius: 15px;
+    border-radius: 16px;
     padding: 25px;
     margin-bottom: 20px;
     box-shadow: 0 3px 10px rgba(0,0,0,0.12);
@@ -57,19 +56,19 @@ header p {
 
 .subtitle {
     color: #666;
-    margin-bottom: 20px;
+    line-height: 1.6;
 }
 
 .option-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     gap: 12px;
 }
 
 .option {
     border: 2px solid #e5c98a;
     border-radius: 12px;
-    padding: 15px;
+    padding: 16px 10px;
     text-align: center;
     cursor: pointer;
     background: #fffaf0;
@@ -91,6 +90,10 @@ header p {
     display: block;
     font-size: 28px;
     margin-bottom: 8px;
+}
+
+.hidden {
+    display: none;
 }
 
 label {
@@ -146,11 +149,15 @@ textarea {
     background: #fff3cf;
     border-radius: 12px;
     padding: 18px;
-    line-height: 1.7;
+    line-height: 1.8;
+}
+
+.summary strong {
+    color: #6d4300;
 }
 
 .total {
-    font-size: 24px;
+    font-size: 25px;
     font-weight: bold;
     color: #8b5700;
 }
@@ -176,10 +183,20 @@ button:hover {
     background: #dff5df;
     border: 1px solid #67ad67;
     color: #276327;
-    padding: 15px;
+    padding: 18px;
     border-radius: 10px;
     margin-top: 15px;
     text-align: center;
+    line-height: 1.6;
+}
+
+.notice {
+    background: #fff3cf;
+    border-left: 5px solid #8b5700;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 15px;
+    line-height: 1.5;
 }
 
 footer {
@@ -203,70 +220,151 @@ footer {
         padding: 18px;
     }
 
+    .option-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
+@media (max-width: 380px) {
+
+    .option-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-
     <h1>📚 Interactive Learning Booklets</h1>
-
-    <p>
-        Personalized digital learning materials for kids
-    </p>
-
+    <p>Personalized digital learning materials for kids</p>
 </header>
 
 
 <div class="container">
 
-
 <!-- INTRODUCTION -->
 
 <div class="card">
 
-    <h2>🌟 Create Your Child's Learning Booklet</h2>
+    <h2>🌟 Create a Booklet for Your Child</h2>
 
     <p class="subtitle">
-        Choose the learning content, activities, design, and package
-        that best fits your child's needs.
+        Customize an interactive digital learning booklet based on
+        your child's age, learning needs, interests, and preferred
+        activities.
     </p>
+
+    <div class="notice">
+        <strong>How it works:</strong><br>
+        Choose your preferences below. Our service will use your
+        selections as the basis for creating your child's
+        interactive digital booklet.
+    </div>
 
 </div>
 
 
-<!-- TOPIC -->
+<!-- STEP 1 -->
 
 <div class="card">
 
-    <h2>📚 1. Choose a Topic or Subject</h2>
+    <h2>📖 1. Choose a Story / Reading Theme</h2>
+
+    <p class="subtitle">
+        Like our Milo and Pomi examples, the booklet can begin with
+        a short story or reading introduction.
+    </p>
 
     <div class="option-grid">
 
-        <div class="option" onclick="selectOption(this,'topic','ABCs')">
+        <div class="option"
+             onclick="selectOption(this,'story','Animals')">
+            <span>🐶</span>
+            Animals
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'story','Adventure')">
+            <span>🚀</span>
+            Adventure
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'story','School')">
+            <span>🏫</span>
+            School
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'story','Family')">
+            <span>👨‍👩‍👧</span>
+            Family
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'story','Nature')">
+            <span>🌳</span>
+            Nature
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'story','Imagination')">
+            <span>✨</span>
+            Imagination
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- STEP 2 -->
+
+<div class="card">
+
+    <h2>📚 2. Choose a Learning Topic</h2>
+
+    <p class="subtitle">
+        Select the main learning topic that will be developed
+        throughout the booklet.
+    </p>
+
+    <div class="option-grid">
+
+        <div class="option"
+             onclick="selectTopic(this,'ABCs & Letters')">
             <span>🔤</span>
-            ABCs
+            ABCs & Letters
         </div>
 
-        <div class="option" onclick="selectOption(this,'topic','Numbers')">
+        <div class="option"
+             onclick="selectTopic(this,'Numbers & Counting')">
             <span>🔢</span>
-            Numbers
+            Numbers & Counting
         </div>
 
-        <div class="option" onclick="selectOption(this,'topic','Colors')">
+        <div class="option"
+             onclick="selectTopic(this,'Colors')">
             <span>🎨</span>
             Colors
         </div>
 
-        <div class="option" onclick="selectOption(this,'topic','Reading')">
+        <div class="option"
+             onclick="selectTopic(this,'Shapes')">
+            <span>🔷</span>
+            Shapes
+        </div>
+
+        <div class="option"
+             onclick="selectTopic(this,'Reading')">
             <span>📖</span>
             Reading
         </div>
 
-        <div class="option" onclick="selectOption(this,'topic','Mixed Learning')">
+        <div class="option"
+             onclick="selectTopic(this,'Mixed Learning')">
             <span>🌈</span>
             Mixed Learning
         </div>
@@ -276,48 +374,33 @@ footer {
 </div>
 
 
-<!-- LEARNING OBJECTIVE -->
+<!-- STEP 3 -->
 
 <div class="card">
 
-    <h2>🎯 2. Choose the Learning Objective</h2>
+    <h2>🎯 3. Choose a Learning Goal</h2>
 
-    <div class="option-grid">
+    <p class="subtitle">
+        The available learning goals will change according to
+        the topic you selected.
+    </p>
 
-        <div class="option"
-             onclick="selectOption(this,'objective','Recognition')">
-            <span>👀</span>
-            Recognition
-        </div>
+    <div id="goalMessage" class="notice">
+        Please select a learning topic first.
+    </div>
 
-        <div class="option"
-             onclick="selectOption(this,'objective','Counting')">
-            <span>🔢</span>
-            Counting
-        </div>
-
-        <div class="option"
-             onclick="selectOption(this,'objective','Reading Skills')">
-            <span>📖</span>
-            Reading Skills
-        </div>
-
-        <div class="option"
-             onclick="selectOption(this,'objective','Basic Knowledge')">
-            <span>🧠</span>
-            Basic Knowledge
-        </div>
-
+    <div id="goalOptions"
+         class="option-grid hidden">
     </div>
 
 </div>
 
 
-<!-- AGE -->
+<!-- STEP 4 -->
 
 <div class="card">
 
-    <h2>👧 3. Choose the Child's Age / Level</h2>
+    <h2>👧 4. Choose the Child's Age / Level</h2>
 
     <div class="option-grid">
 
@@ -344,34 +427,51 @@ footer {
 </div>
 
 
-<!-- INTERACTION -->
+<!-- STEP 5 -->
 
 <div class="card">
 
-    <h2>🎮 4. Choose the Type of Interaction</h2>
+    <h2>🎮 5. Choose Interactive Activities</h2>
+
+    <p class="subtitle">
+        Select the activities you would like included in the
+        booklet.
+    </p>
 
     <div class="option-grid">
 
         <div class="option"
-             onclick="selectOption(this,'interaction','Matching')">
-            <span>🔗</span>
-            Matching
+             onclick="toggleActivity(this,'Coloring')">
+            <span>🎨</span>
+            Coloring
         </div>
 
         <div class="option"
-             onclick="selectOption(this,'interaction','Counting')">
+             onclick="toggleActivity(this,'Counting')">
             <span>🔢</span>
             Counting
         </div>
 
         <div class="option"
-             onclick="selectOption(this,'interaction','Quiz')">
+             onclick="toggleActivity(this,'Matching')">
+            <span>🧩</span>
+            Matching
+        </div>
+
+        <div class="option"
+             onclick="toggleActivity(this,'Drag & Drop')">
+            <span>🖱️</span>
+            Drag & Drop
+        </div>
+
+        <div class="option"
+             onclick="toggleActivity(this,'Quiz')">
             <span>❓</span>
             Quiz
         </div>
 
         <div class="option"
-             onclick="selectOption(this,'interaction','Reading Activity')">
+             onclick="toggleActivity(this,'Reading Activity')">
             <span>📖</span>
             Reading Activity
         </div>
@@ -381,29 +481,79 @@ footer {
 </div>
 
 
-<!-- DESIGN -->
+<!-- STEP 6 -->
 
 <div class="card">
 
-    <h2>🎨 5. Design / Content Preferences</h2>
+    <h2>🎨 6. Choose a Design / Character Theme</h2>
 
-    <label for="design">
-        Tell us what design or content you prefer:
-    </label>
+    <div class="option-grid">
+
+        <div class="option"
+             onclick="selectOption(this,'designTheme','Animals')">
+            <span>🐵</span>
+            Animals
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'designTheme','Cartoon')">
+            <span>🎭</span>
+            Cartoon
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'designTheme','Nature')">
+            <span>🌳</span>
+            Nature
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'designTheme','Space')">
+            <span>🚀</span>
+            Space
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'designTheme','Under the Sea')">
+            <span>🐠</span>
+            Under the Sea
+        </div>
+
+        <div class="option"
+             onclick="selectOption(this,'designTheme','Simple & Colorful')">
+            <span>🌈</span>
+            Simple & Colorful
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- STEP 7 -->
+
+<div class="card">
+
+    <h2>📝 7. Additional Design / Content Preferences</h2>
+
+    <p class="subtitle">
+        Tell us anything else you would like included in the
+        booklet.
+    </p>
 
     <textarea
-        id="design"
-        placeholder="Example: Animals, colorful design, cartoon characters, simple activities...">
+        id="preferences"
+        placeholder="Example: My child likes monkeys, bright colors, simple words, and short activities.">
     </textarea>
 
 </div>
 
 
-<!-- PACKAGE -->
+<!-- STEP 8 -->
 
 <div class="card">
 
-    <h2>💰 6. Choose Your Booklet Package</h2>
+    <h2>💰 8. Choose Your Booklet Package</h2>
 
     <div class="price-grid">
 
@@ -460,7 +610,7 @@ footer {
 
             <strong>Bundle</strong>
 
-            <div>4 downloadable booklets</div>
+            <div>4 digital booklets</div>
 
             <div class="price">₱149</div>
 
@@ -471,11 +621,11 @@ footer {
 </div>
 
 
-<!-- CUSTOMER INFORMATION -->
+<!-- STEP 9 -->
 
 <div class="card">
 
-    <h2>👤 7. Customer Information</h2>
+    <h2>👤 9. Customer Information</h2>
 
     <label for="customerName">
         Parent / Guardian Name
@@ -512,11 +662,11 @@ footer {
 </div>
 
 
-<!-- PAYMENT -->
+<!-- STEP 10 -->
 
 <div class="card">
 
-    <h2>💳 8. Payment Method</h2>
+    <h2>💳 10. Choose a Payment Method</h2>
 
     <select id="payment">
 
@@ -524,54 +674,64 @@ footer {
             Select payment method
         </option>
 
-        <option>
+        <option value="GCash">
             GCash
         </option>
 
-        <option>
+        <option value="Maya">
             Maya
         </option>
 
-        <option>
+        <option value="Bank Transfer">
             Bank Transfer
         </option>
 
     </select>
 
     <p class="subtitle">
-        Payment instructions will be provided after submitting
-        your order request.
+        Payment instructions can be provided after the order
+        request is reviewed.
     </p>
 
 </div>
 
 
-<!-- SUMMARY -->
+<!-- ORDER SUMMARY -->
 
 <div class="card">
 
-    <h2>📝 Your Order Summary</h2>
+    <h2>📝 Your Customized Booklet Summary</h2>
 
     <div class="summary">
 
         <div>
-            <strong>Topic:</strong>
+            <strong>Story / Reading Theme:</strong>
+            <span id="summaryStory">Not selected</span>
+        </div>
+
+        <div>
+            <strong>Learning Topic:</strong>
             <span id="summaryTopic">Not selected</span>
         </div>
 
         <div>
-            <strong>Learning Objective:</strong>
-            <span id="summaryObjective">Not selected</span>
+            <strong>Learning Goal:</strong>
+            <span id="summaryGoal">Not selected</span>
         </div>
 
         <div>
-            <strong>Child's Age:</strong>
+            <strong>Child's Age / Level:</strong>
             <span id="summaryAge">Not selected</span>
         </div>
 
         <div>
-            <strong>Interaction:</strong>
-            <span id="summaryInteraction">Not selected</span>
+            <strong>Interactive Activities:</strong>
+            <span id="summaryActivities">Not selected</span>
+        </div>
+
+        <div>
+            <strong>Design / Character Theme:</strong>
+            <span id="summaryDesign">Not selected</span>
         </div>
 
         <div>
@@ -581,7 +741,8 @@ footer {
 
         <div>
             <strong>Total:</strong>
-            <span class="total" id="summaryPrice">₱0</span>
+            <span class="total"
+                  id="summaryPrice">₱0</span>
         </div>
 
     </div>
@@ -593,12 +754,12 @@ footer {
 
 <div class="card">
 
-    <h2>🚀 Submit Your Request</h2>
+    <h2>🚀 Submit Your Booklet Request</h2>
 
-    <p>
-        Review your selections and submit your request.
-        Our team will prepare your interactive digital booklet
-        based on your chosen preferences.
+    <p class="subtitle">
+        Review your selections above. Our service team will use
+        your choices as the basis for creating the customized
+        interactive digital booklet.
     </p>
 
     <button onclick="submitOrder()">
@@ -607,21 +768,21 @@ footer {
 
     <div class="success" id="success">
 
-        🎉 Thank you!
+        🎉 Thank you for your request!
 
         <br><br>
 
-        Your booklet request has been recorded.
+        Your customized booklet requirements have been
+        successfully reviewed on this page.
 
-        <br>
+        <br><br>
 
-        We will contact you with the payment instructions
-        and next steps.
+        Our team can now prepare the interactive digital booklet
+        according to your selected preferences.
 
     </div>
 
 </div>
-
 
 </div>
 
@@ -629,9 +790,7 @@ footer {
 <footer>
 
     📚 Interactive Learning Booklets
-
     <br>
-
     Personalized • Interactive • Educational
 
 </footer>
@@ -641,15 +800,19 @@ footer {
 
 let selections = {
 
+    story: "",
     topic: "",
-    objective: "",
+    goal: "",
     age: "",
-    interaction: "",
+    activities: [],
+    designTheme: "",
     package: "",
     price: "₱0"
 
 };
 
+
+/* SELECT NORMAL OPTION */
 
 function selectOption(element, type, value) {
 
@@ -670,6 +833,198 @@ function selectOption(element, type, value) {
 
 }
 
+
+/* SELECT TOPIC */
+
+function selectTopic(element, topic) {
+
+    const options =
+        element.parentElement.querySelectorAll(".option");
+
+    options.forEach(function(option) {
+
+        option.classList.remove("selected");
+
+    });
+
+    element.classList.add("selected");
+
+    selections.topic = topic;
+
+    selections.goal = "";
+
+    showGoals(topic);
+
+    updateSummary();
+
+}
+
+
+/* DYNAMIC LEARNING GOALS */
+
+function showGoals(topic) {
+
+    const goalBox =
+        document.getElementById("goalOptions");
+
+    const goalMessage =
+        document.getElementById("goalMessage");
+
+    goalBox.innerHTML = "";
+
+    let goals = [];
+
+
+    if (topic === "ABCs & Letters") {
+
+        goals = [
+            ["🔤","Letter Recognition"],
+            ["🔊","Letter Sounds"],
+            ["✍️","Letter Tracing"],
+            ["🔠","Uppercase & Lowercase"],
+            ["🧩","Letter Matching"]
+        ];
+
+    }
+
+
+    else if (topic === "Numbers & Counting") {
+
+        goals = [
+            ["🔢","Number Recognition"],
+            ["🧮","Counting"],
+            ["🧩","Number Matching"],
+            ["➕","Basic Addition"],
+            ["➖","Basic Subtraction"]
+        ];
+
+    }
+
+
+    else if (topic === "Colors") {
+
+        goals = [
+            ["🎨","Color Recognition"],
+            ["🖍️","Color Matching"],
+            ["🌈","Color Identification"],
+            ["🧩","Color Sorting"]
+        ];
+
+    }
+
+
+    else if (topic === "Shapes") {
+
+        goals = [
+            ["🔷","Shape Recognition"],
+            ["🧩","Shape Matching"],
+            ["📐","Shape Identification"],
+            ["🎨","Shape Coloring"]
+        ];
+
+    }
+
+
+    else if (topic === "Reading") {
+
+        goals = [
+            ["📖","Story Reading"],
+            ["🔤","Letter Recognition"],
+            ["🔊","Word Sounds"],
+            ["📝","Simple Words"],
+            ["🧠","Reading Comprehension"]
+        ];
+
+    }
+
+
+    else if (topic === "Mixed Learning") {
+
+        goals = [
+            ["🌈","Basic Recognition"],
+            ["🔢","Counting"],
+            ["🔤","Letters"],
+            ["🎨","Colors & Shapes"],
+            ["📖","Early Reading"]
+        ];
+
+    }
+
+
+    goals.forEach(function(goal) {
+
+        const option =
+            document.createElement("div");
+
+        option.className = "option";
+
+        option.innerHTML =
+            "<span>" + goal[0] + "</span>" +
+            goal[1];
+
+        option.onclick = function() {
+
+            const all =
+                goalBox.querySelectorAll(".option");
+
+            all.forEach(function(item) {
+
+                item.classList.remove("selected");
+
+            });
+
+            option.classList.add("selected");
+
+            selections.goal = goal[1];
+
+            updateSummary();
+
+        };
+
+        goalBox.appendChild(option);
+
+    });
+
+
+    if (goals.length > 0) {
+
+        goalMessage.classList.add("hidden");
+        goalBox.classList.remove("hidden");
+
+    }
+
+}
+
+
+/* MULTI-SELECT ACTIVITIES */
+
+function toggleActivity(element, activity) {
+
+    element.classList.toggle("selected");
+
+    if (selections.activities.includes(activity)) {
+
+        selections.activities =
+            selections.activities.filter(function(item) {
+
+                return item !== activity;
+
+            });
+
+    }
+
+    else {
+
+        selections.activities.push(activity);
+
+    }
+
+    updateSummary();
+
+}
+
+
+/* PACKAGE */
 
 function selectPackage(element, packageName, price) {
 
@@ -693,19 +1048,29 @@ function selectPackage(element, packageName, price) {
 }
 
 
+/* UPDATE SUMMARY */
+
 function updateSummary() {
+
+    document.getElementById("summaryStory").textContent =
+        selections.story || "Not selected";
 
     document.getElementById("summaryTopic").textContent =
         selections.topic || "Not selected";
 
-    document.getElementById("summaryObjective").textContent =
-        selections.objective || "Not selected";
+    document.getElementById("summaryGoal").textContent =
+        selections.goal || "Not selected";
 
     document.getElementById("summaryAge").textContent =
         selections.age || "Not selected";
 
-    document.getElementById("summaryInteraction").textContent =
-        selections.interaction || "Not selected";
+    document.getElementById("summaryActivities").textContent =
+        selections.activities.length > 0
+        ? selections.activities.join(", ")
+        : "Not selected";
+
+    document.getElementById("summaryDesign").textContent =
+        selections.designTheme || "Not selected";
 
     document.getElementById("summaryPackage").textContent =
         selections.package || "Not selected";
@@ -716,29 +1081,37 @@ function updateSummary() {
 }
 
 
+/* SUBMIT */
+
 function submitOrder() {
 
     const name =
-        document.getElementById("customerName").value.trim();
+        document.getElementById("customerName")
+        .value.trim();
 
     const child =
-        document.getElementById("childName").value.trim();
+        document.getElementById("childName")
+        .value.trim();
 
     const email =
-        document.getElementById("email").value.trim();
+        document.getElementById("email")
+        .value.trim();
 
     const payment =
-        document.getElementById("payment").value;
+        document.getElementById("payment")
+        .value;
 
 
-    if (!selections.topic ||
-        !selections.objective ||
+    if (!selections.story ||
+        !selections.topic ||
+        !selections.goal ||
         !selections.age ||
-        !selections.interaction ||
+        selections.activities.length === 0 ||
+        !selections.designTheme ||
         !selections.package) {
 
         alert(
-            "Please complete your booklet selections first."
+            "Please complete all booklet selections first."
         );
 
         return;
@@ -768,13 +1141,14 @@ function submitOrder() {
     }
 
 
-    document.getElementById("success").style.display =
-        "block";
+    document.getElementById("success")
+        .style.display = "block";
 
 
-    document.getElementById("success").scrollIntoView({
-        behavior: "smooth"
-    });
+    document.getElementById("success")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
 
 }
 
