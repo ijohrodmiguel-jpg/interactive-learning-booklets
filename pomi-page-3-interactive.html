@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find the Letter</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.interactive-page{position:relative;width:100%;line-height:0;touch-action:manipulation}
+.interactive-page .page-image{width:100%;height:auto;display:block}
+.letter-hotspot{position:absolute;width:8.6%;aspect-ratio:1;padding:0;border:0;border-radius:18%;background:transparent;color:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.letter-hotspot:hover{box-shadow:0 0 0 4px rgba(174,79,230,.28)}
+.letter-hotspot.correct{box-shadow:0 0 0 6px rgba(55,190,90,.85);background:rgba(55,190,90,.16)}
+.letter-hotspot.wrong{box-shadow:0 0 0 5px rgba(240,70,70,.8);background:rgba(240,70,70,.12);animation:shake .22s linear 2}
+.letter-hotspot:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.find-a{top:27.2%}.find-b{top:46.8%}.find-c{top:64.4%}.find-d{top:82.8%}.find-e{top:88.0%}
+.p1{left:10%}.p2{left:26.7%}.p3{left:43.5%}.p4{left:60.2%}.p5{left:77%}
+</style>
+</head>
+<body>
+<main class="booklet">
+<div class="interactive-page">
+<img src="pomi-page-3.png" alt="Find the Letter" class="page-image">
+
+<!-- A: E Q G A R -->
+<button class="letter-hotspot find-a p1" data-target="A" data-letter="E" aria-label="E" onclick="pick(this)"></button>
+<button class="letter-hotspot find-a p2" data-target="A" data-letter="Q" aria-label="Q" onclick="pick(this)"></button>
+<button class="letter-hotspot find-a p3" data-target="A" data-letter="G" aria-label="G" onclick="pick(this)"></button>
+<button class="letter-hotspot find-a p4" data-target="A" data-letter="A" aria-label="A" onclick="pick(this)"></button>
+<button class="letter-hotspot find-a p5" data-target="A" data-letter="R" aria-label="R" onclick="pick(this)"></button>
+
+<!-- B: D B P M G -->
+<button class="letter-hotspot find-b p1" data-target="B" data-letter="D" aria-label="D" onclick="pick(this)"></button>
+<button class="letter-hotspot find-b p2" data-target="B" data-letter="B" aria-label="B" onclick="pick(this)"></button>
+<button class="letter-hotspot find-b p3" data-target="B" data-letter="P" aria-label="P" onclick="pick(this)"></button>
+<button class="letter-hotspot find-b p4" data-target="B" data-letter="M" aria-label="M" onclick="pick(this)"></button>
+<button class="letter-hotspot find-b p5" data-target="B" data-letter="G" aria-label="G" onclick="pick(this)"></button>
+
+<!-- C: K X C N Z -->
+<button class="letter-hotspot find-c p1" data-target="C" data-letter="K" aria-label="K" onclick="pick(this)"></button>
+<button class="letter-hotspot find-c p2" data-target="C" data-letter="X" aria-label="X" onclick="pick(this)"></button>
+<button class="letter-hotspot find-c p3" data-target="C" data-letter="C" aria-label="C" onclick="pick(this)"></button>
+<button class="letter-hotspot find-c p4" data-target="C" data-letter="N" aria-label="N" onclick="pick(this)"></button>
+<button class="letter-hotspot find-c p5" data-target="C" data-letter="Z" aria-label="Z" onclick="pick(this)"></button>
+
+<!-- D: P D Q T S -->
+<button class="letter-hotspot find-d p1" data-target="D" data-letter="P" aria-label="P" onclick="pick(this)"></button>
+<button class="letter-hotspot find-d p2" data-target="D" data-letter="D" aria-label="D" onclick="pick(this)"></button>
+<button class="letter-hotspot find-d p3" data-target="D" data-letter="Q" aria-label="Q" onclick="pick(this)"></button>
+<button class="letter-hotspot find-d p4" data-target="D" data-letter="T" aria-label="T" onclick="pick(this)"></button>
+<button class="letter-hotspot find-d p5" data-target="D" data-letter="S" aria-label="S" onclick="pick(this)"></button>
+
+<!-- E: F Y L E J -->
+<button class="letter-hotspot find-e p1" data-target="E" data-letter="F" aria-label="F" onclick="pick(this)"></button>
+<button class="letter-hotspot find-e p2" data-target="E" data-letter="Y" aria-label="Y" onclick="pick(this)"></button>
+<button class="letter-hotspot find-e p3" data-target="E" data-letter="L" aria-label="L" onclick="pick(this)"></button>
+<button class="letter-hotspot find-e p4" data-target="E" data-letter="E" aria-label="E" onclick="pick(this)"></button>
+<button class="letter-hotspot find-e p5" data-target="E" data-letter="J" aria-label="J" onclick="pick(this)"></button>
+</div>
+
+<section class="controls">
+<div class="score" id="score">0 / 5 correct</div>
+<div class="message" id="message"></div>
+<a id="next" class="navbtn next" href="pomi-page-4.html">NEXT →</a>
+<div class="footer-nav">
+<a class="navbtn" href="pomi-page-2.html">← BACK</a>
+<a class="navbtn" href="pomi-page-4.html">NEXT →</a>
+<a class="navbtn" href="index.html">🏠 HOME</a>
+</div>
+</section>
+</main>
+
+<script>
+let found=0;
+function pick(b){
+  if(b.disabled)return;
+  if(b.dataset.letter===b.dataset.target){
+    b.classList.add('correct');
+    b.disabled=true;
+    found++;
+    document.getElementById('score').textContent=found+' / 5 correct';
+    if(found===5){
+      markPomiDone(3);
+      document.getElementById('message').textContent='🎉 Excellent! You found all five letters!';
+      document.getElementById('next').style.display='inline-block';
+    }
+  }else{
+    b.classList.add('wrong');
+    document.getElementById('message').textContent='😊 Try again! Find the matching letter.';
+    setTimeout(()=>b.classList.remove('wrong'),450);
+  }
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>
