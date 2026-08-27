@@ -1,0 +1,1 @@
+function markPomiDone(page){try{localStorage.setItem('pomi-page-'+page,'done')}catch(e){}}
